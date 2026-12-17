@@ -1,0 +1,573 @@
+---
+title: "The Lethality of Driver Behavior: Driver Contributing Factors and Injury Severity Among NYC Pedestrians and Cyclists"
+author: "Nuzat Chowdhury"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show Code"
+    theme: cosmo
+    embed-resources: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+
+# Install any missing packages, then load them, so the report runs on a new machine
+packages <- c("tidyverse", "httr2", "fs", "broom", "knitr", "kableExtra", "plotly", "scales")
+for (pkg in packages) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg, repos = "https://cloud.r-project.org")
+  }
+  library(pkg, character.only = TRUE)
+}
+
+# plotly also exports filter(); make sure the dplyr version is used
+filter <- dplyr::filter
+select <- dplyr::select
+
+# Data cache. Override with Sys.setenv(COLLISIONS_DATA_DIR = "...") on another machine.
+DATA_DIR <- Sys.getenv(
+  "COLLISIONS_DATA_DIR",
+  unset = path.expand("~/nyc-collisions/data/collisions")
+)
+fs::dir_create(DATA_DIR, recurse = TRUE)
+```
+
+## 1. Introduction and Overarching Question
+
+Traffic collisions remain a persistent public health crisis in dense urban environments, and New York City is no exception. Understanding not just *how often* crashes happen, but *who gets hurt and how severely*, is essential for designing effective street safety interventions, prioritizing emergency response resources, and advancing equitable urban infrastructure policy.
+
+The overarching question (OQ) motivating our team's project is: **Who gets hurt? Injury severity in NYC pedestrian and bicycle collisions.**
+
+Our team divided the analysis into six specialized sub-questions, each grounded in prior literature. My specific question (SQ) focuses on the role of human error and risky driving behavior: **Does the reported contributing factor (inattention, failure to yield, speeding, impairment) predict crash severity, and does the effect differ for pedestrians versus cyclists?**
+
+### 1.1 Motivation and Prior Literature
+
+The motivation for this specific question stems directly from prior research on pedestrian trauma. A 2013 study by Tefft demonstrated that higher impact speeds dramatically increase the likelihood of severe pedestrian injury or death, establishing that kinetic energy is a primary determinant of crash severity. Similarly, alcohol and drug impairment impair driver reaction times and judgment, leading to higher-energy impacts and delayed braking. Failure to yield and inattention represent more routine traffic errors; whether these errors carry the same lethal weight as speeding or impairment is a critical empirical question.
+
+Furthermore, distinguishing between pedestrians and cyclists is essential. While both groups are vulnerable road users, cyclists typically travel at higher speeds, are positioned further from the curb, and may wear helmets, whereas pedestrians are entirely unprotected. By answering this question, my analysis contributes a direct behavioral dimension to our team's overarching portrait of crash severity, informing public safety campaigns that target dangerous driving behaviors rather than blaming vulnerable road users.
+
+---
+
+## 2. Data Acquisition and Processing
+
+### 2.1 Data Acquisition via the NYC Open Data API
+
+To ensure reproducibility, the data for this analysis was acquired programmatically from the New York City Open Data API (Socrata) using the `httr2` package in R. Two endpoints were used in the final analysis:
+
+1. **Motor Vehicle Collisions – Crashes (`h9gi-nx95`)**: crash-level metadata, including date, borough, vehicle type (vehicle_type_code1), and the primary contributing factor (contributing_factor_vehicle_1).
+2. **Motor Vehicle Collisions – Persons (`f55k-p6yu`)**: person-level records, including person_type, person_injury, and contributing_factor_1/2.
+
+Vehicle type is already on the Crashes table, which keeps the join many-to-one (several people can share one crash), so each injured person is counted exactly once.
+
+Because the `persons` dataset contains millions of rows, a single API request frequently hits server timeout limits and offset caps. To solve this, I implemented a chunked download function (`load_nyc_collisions_chunked`) that queries the API one month at a time using server-side `$where` date filters, `$order = ":id"` for stable pagination, and `$limit`/`$offset` pagination. The function incorporates `req_timeout(120)` and `req_retry(max_tries = 5, backoff = \(n) 2^n)` to handle transient network failures, and saves completed monthly chunks locally before binding them into a final CSV cache.
+
+```{r}
+#| label: acquisition-function
+
+# Download one NYC Open Data table month by month, caching each month and the final file.
+#   dataset_id  Socrata ID, e.g. "h9gi-nx95"
+#   name        name used for the cached files
+#   start, end  date range (end is exclusive)
+#   select_cols optional character vector of columns to request
+#   page_size   rows per request
+load_nyc_collisions_chunked <- function(dataset_id, name,
+                                        start = "2019-01-01", end = "2026-01-01",
+                                        select_cols = NULL, page_size = 50000) {
+  final_file <- fs::path(DATA_DIR, paste0(name, ".csv"))
+  
+  if (!fs::file_exists(final_file)) {
+    chunk_dir <- fs::path(DATA_DIR, paste0(name, "_chunks"))
+    fs::dir_create(chunk_dir)
+    base_url <- paste0("https://data.cityofnewyork.us/resource/", dataset_id, ".csv")
+    
+    # Monthly boundaries for chunked API requests
+    bounds <- seq(as.Date(start), as.Date(end), by = "month")
+    if (tail(bounds, 1) < as.Date(end)) bounds <- c(bounds, as.Date(end))
+    
+    for (i in seq_len(length(bounds) - 1)) {
+      chunk_file <- fs::path(chunk_dir, paste0(name, "_", format(bounds[i], "%Y-%m"), ".csv"))
+      if (fs::file_exists(chunk_file)) next
+      
+      where_clause <- sprintf(
+        "crash_date >= '%sT00:00:00' AND crash_date < '%sT00:00:00'",
+        bounds[i], bounds[i + 1]
+      )
+      
+      pages  <- list()
+      offset <- 0
+      
+      repeat {
+        req <- request(base_url) |>
+          req_url_query(
+            `$where`  = where_clause,
+            `$order`  = ":id",
+            `$limit`  = page_size,
+            `$offset` = offset
+          )
+        
+        if (!is.null(select_cols)) {
+          req <- req |> req_url_query(`$select` = paste(select_cols, collapse = ","))
+        }
+        
+        page <- req |>
+          req_timeout(120) |>
+          req_retry(max_tries = 5, retry_on_failure = TRUE, backoff = \(n) 2^n) |>
+          req_perform() |>
+          resp_body_string() |>
+          read_csv(col_types = cols(.default = col_character()))
+        
+        pages[[length(pages) + 1]] <- page
+        if (nrow(page) < page_size) break
+        offset <- offset + page_size
+        Sys.sleep(0.3)
+      }
+      
+      bind_rows(pages) |> write_csv(chunk_file)
+      message(sprintf("%s: finished %s", name, format(bounds[i], "%Y-%m")))
+      Sys.sleep(0.3)
+    }
+    
+    fs::dir_ls(chunk_dir, glob = "*.csv") |>
+      map(\(f) read_csv(f, col_types = cols(.default = col_character()))) |>
+      bind_rows() |>
+      write_csv(final_file)
+  }
+  
+  read_csv(final_file, show_col_types = FALSE)
+}
+```
+
+### 2.2 Data Cleaning, Feature Engineering, and Quality Control
+
+Raw collision records required extensive cleaning and quality assessment before modeling:
+
+1. **Filtering Vulnerable Road Users**: The `persons` dataset was filtered to `person_type %in% c("Pedestrian", "Bicyclist")`, dropping motor vehicle occupants. The label `"Bicyclist"` was standardized to `"Cyclist"` for readability.
+2. **Outcome Variable Construction (`is_fatal`)**: Quality assessment of `persons$person_injury` revealed three recorded categories across ~2.94 million rows: `"Injured"` (363,656), `"Killed"` (1,855), and `"Unspecified"` (2,574,329). Because `"Unspecified"` lacks a known outcome and imputing it would severely distort fatality rates, those records were excluded via listwise deletion. The remaining outcomes were converted into a binary variable (`0 = Injured`, `1 = Killed`).
+3. **Normalizing Free-Text Contributing Factors**: The crash table contains dozens of inconsistent free-text strings in `contributing_factor_vehicle_1` (e.g., `"Driver Inattention/Distraction"`, `"Unsafe Speed"`, `"Alcohol Involvement"`, `"Failure to Yield to Pedestrian"`). I wrote a vectorized `clean_factor()` function using `stringr` regex patterns to collapse these into four substantive categories—**Inattention**, **Failure to Yield**, **Speeding**, and **Impairment**—with all other or missing entries grouped into `"Other/None"`.
+4. **Missingness and Kept Rows**: clean_factor() assigns all missing or unrecognized contributing factors to "Other/None", so driver_factor is never NA. The only variable with substantial missingness is borough. Rather than dropping those rows, replace_na(borough, "Unknown") keeps them as their own level. This gives a modeled sample of n = 96,906 instead of the 75,936 that listwise deletion on borough would have left. Section 2.3 checks whether the 20,970 unlocated records differ from the located ones.
+
+```{r}
+#| label: data-cleaning
+
+# Each call downloads only if the cached file does not exist yet
+crashes <- load_nyc_collisions_chunked("h9gi-nx95", "crashes")
+persons <- load_nyc_collisions_chunked("f55k-p6yu", "persons")
+
+# Regex normalization of driver contributing factors
+clean_factor <- function(x) {
+  x <- str_to_lower(x)
+  dplyr::case_when(
+    str_detect(x, "inattention|distract|cell ?phone|texting|fatigue|drowsy") ~ "Inattention",
+    str_detect(x, "yield|right of way")                                      ~ "Failure to Yield",
+    str_detect(x, "speed|too fast")                                          ~ "Speeding",
+    str_detect(x, "alcohol|drug|impair|intoxicat")                           ~ "Impairment",
+    TRUE ~ "Other/None"
+  )
+}
+
+# Clean crash-level table.
+# Missing boroughs are kept as "Unknown" so that glm() does not silently drop those rows.
+# Vehicle 1 can be the bicycle itself, in which case the factor may describe the cyclist.
+crash_clean <- crashes |>
+  dplyr::mutate(
+    driver_factor = clean_factor(contributing_factor_vehicle_1),
+    borough = replace_na(borough, "Unknown"),
+    vehicle1_is_bike = str_detect(
+      str_to_lower(replace_na(vehicle_type_code1, "")),
+      "^(bike|bicycle|e-? ?bi)"
+    )
+  ) |>
+  dplyr::select(collision_id, crash_date, borough, driver_factor, vehicle1_is_bike)
+
+# Clean person-level table
+victims <- persons |>
+  dplyr::filter(person_type %in% c("Pedestrian", "Bicyclist")) |>
+  dplyr::filter(person_injury %in% c("Injured", "Killed")) |>
+  dplyr::mutate(
+    is_fatal = if_else(person_injury == "Killed", 1, 0),
+    person_type = if_else(person_type == "Bicyclist", "Cyclist", "Pedestrian")
+  )
+
+# Join and set factor levels. The first level listed is the model's reference category.
+FACTOR_LEVELS <- c("Failure to Yield", "Inattention", "Speeding", "Impairment", "Other/None")
+
+model_data <- victims |>
+  dplyr::inner_join(crash_clean, by = "collision_id", suffix = c("_person", "")) |>
+  dplyr::mutate(
+    is_fatal = factor(is_fatal, levels = c(0, 1), labels = c("Injured", "Killed")),
+    driver_factor = factor(driver_factor, levels = FACTOR_LEVELS),
+    person_type = factor(person_type, levels = c("Cyclist", "Pedestrian")),
+    borough = factor(borough)
+  )
+```
+
+### 2.3 Data Quality Check: Who Is Missing a Borough?
+
+```{r}
+#| label: tbl-missing
+#| tbl-cap: "Records with and without a recorded borough."
+
+model_data |>
+  mutate(borough_status = if_else(borough == "Unknown", "Borough missing", "Borough recorded")) |>
+  group_by(borough_status, person_type) |>
+  summarize(
+    n = n(),
+    killed = sum(is_fatal == "Killed"),
+    risky = mean(driver_factor %in% c("Speeding", "Impairment")),
+    .groups = "drop"
+  ) |>
+  mutate(rate = percent(killed / n, accuracy = 0.01), risky = percent(risky, accuracy = 0.1),
+         n = comma(n), killed = comma(killed)) |>
+  select(borough_status, person_type, n, killed, rate, risky) |>
+  kable(
+    col.names = c("Borough Status", "Victim Type", "Injured or Killed", "Killed",
+                  "Fatality Rate", "Speeding or Impairment"),
+    align = "llrrrr"
+  ) |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+**What the table shows.** Records with no recorded borough are noticeably deadlier than located ones for both victim types: 2.22% vs. 1.14% for pedestrians, and 0.58% vs. 0.42% for cyclists. They are also more likely to carry a speeding or impairment factor. Two explanations are plausible: hit-and-run crashes, where the location or vehicle is not fully documented, and crashes on highways and bridge approaches, which may be over-represented in the unlocated pool and carry higher speeds. Dropping these rows, as a default glm() would, removes a disproportionately severe slice of crashes, and it does move the estimates — for pedestrians, impairment falls from 7.20 to 4.22 and speeding from 5.53 to 3.22 (§4.3), while the cyclist speeding odds ratio moves the other way.
+
+---
+
+## 3. Exploratory Data Analysis
+
+Before fitting a regression model, exploratory data analysis was used to characterize the structure and irregularities of the cleaned data. As shown in @tbl-eda and @fig-fatality-rates, fatality rates vary sharply by both driver factor and victim type.
+
+```{r}
+#| label: tbl-eda
+#| tbl-cap: "Fatality rates among injured or killed pedestrians and cyclists, by driver factor."
+
+factor_summary <- model_data |>
+  dplyr::filter(driver_factor != "Other/None") |>
+  dplyr::group_by(driver_factor, person_type) |>
+  dplyr::summarize(
+    n = n(),
+    killed = sum(is_fatal == "Killed"),
+    pct_killed = (killed / n) * 100,
+    .groups = "drop"
+  )
+
+factor_summary |>
+  arrange(desc(driver_factor), person_type) |>
+  mutate(n = comma(n), killed = comma(killed),
+         pct_killed = percent(pct_killed, accuracy = 0.01, scale = 1)) |>
+  kable(
+    col.names = c("Driver Factor", "Victim Type", "Injured or Killed", "Killed", "Fatality Rate"),
+    align = "llrrr"
+  ) |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) |>
+  collapse_rows(columns = 1, valign = "middle")
+```
+
+The EDA reveals three critical patterns:
+
+1. **Impairment and Speeding Dominate Lethality**: Crashes with an impaired driver produce fatality rates about 6–11 times those of failure-to-yield or inattention crashes. Speeding sits in between, with pedestrians killed at about 5 times the failure-to-yield rate. Exact rates are in @tbl-eda.
+2. **Pedestrian Vulnerability Gap**: Across every factor, pedestrians have higher fatality rates than cyclists. Plausible explanations include lack of helmet protection and different impact geometry; age is another candidate (§5.2). This analysis does not separate those explanations, so the gap is descriptive.
+3. **Sample Size Distribution**: Inattention and failure to yield account for the large majority of injured or killed vulnerable road users with one of the four named factors, while impairment is rare (hundreds of victims across the whole period). Only a handful of cyclists were killed in impairment crashes, so the cyclist impairment estimate in §4 is the least precise number in the table.
+
+```{r}
+#| label: fig-fatality-rates
+#| fig-cap: "Share of injured or killed pedestrians and cyclists who died, by driver factor (NYC, 2019–2025). Use the menu to choose a borough and hover for counts."
+
+# Fatality rate by factor and victim type for one borough (or the whole city)
+summarize_rates <- function(data, area) {
+  if (area != "All boroughs") data <- filter(data, borough == area)
+  data |>
+    filter(driver_factor != "Other/None") |>
+    mutate(driver_factor = fct_drop(driver_factor)) |>
+    group_by(driver_factor, person_type, .drop = FALSE) |>
+    summarize(n = n(), killed = sum(is_fatal == "Killed"), .groups = "drop") |>
+    mutate(
+      pct_killed = if_else(n > 0, 100 * killed / n, 0),
+      area = area,
+      hover = paste0(driver_factor, ", ", person_type, "<br>", round(pct_killed, 2),
+                     "% killed<br>", comma(killed), " of ", comma(n))
+    )
+}
+
+areas <- c("All boroughs", levels(model_data$borough))
+rates_by_area <- map(areas, \(a) summarize_rates(model_data, a)) |> bind_rows()
+victim_colors <- c("Cyclist" = "#2ca02c", "Pedestrian" = "#1f77b4")
+
+# Add one pair of bars per area; the menu then shows one pair at a time
+rate_plot <- plot_ly()
+for (a in areas) {
+  for (v in names(victim_colors)) {
+    rate_plot <- rate_plot |>
+      add_bars(
+        data = filter(rates_by_area, area == a, person_type == v),
+        x = ~pct_killed, y = ~driver_factor, name = v,
+        marker = list(color = victim_colors[[v]]),
+        hovertext = ~hover, hoverinfo = "text", textposition = "none",
+        visible = (a == "All boroughs")
+      )
+  }
+}
+
+menu_buttons <- map(areas, \(a) list(
+  method = "update",
+  label = str_to_title(a),
+  args = list(list(visible = as.list(rep(areas == a, each = length(victim_colors)))))
+))
+
+rate_plot |>
+  layout(
+    barmode = "group",
+    xaxis = list(title = "% killed (among injured or killed)", rangemode = "tozero"),
+    yaxis = list(title = ""),
+    legend = list(orientation = "h", y = -0.2),
+    updatemenus = list(list(buttons = menu_buttons, x = 1, xanchor = "right", y = 1.15))
+  ) |>
+  config(displayModeBar = FALSE)
+```
+
+---
+
+## 4. Data Analysis and Modeling
+
+The model keeps "Other/None" as a fifth driver-factor level and "Unknown" as a sixth borough level, so no observation is dropped. With the interaction included, each driver-factor odds ratio applies only to the reference victim type; @tbl-model therefore reports cyclist and pedestrian odds ratios separately.
+
+To answer the SQ formally, I fit a **binary logistic regression model** predicting the log-odds of a fatal outcome (`is_fatal`) from `driver_factor`, `person_type`, their interaction (`driver_factor * person_type`), and `borough` as a geographic control.
+
+The interaction term is the core statistical test of the SQ's second clause: if the effect of a driver factor differs between pedestrians and cyclists, the corresponding interaction coefficient will be significantly different from zero.
+
+$$
+\text{logit}(P(\text{Fatal})) = \beta_0 + \beta_1 \text{DriverFactor} + \beta_2 \text{Pedestrian} + \beta_3 (\text{DriverFactor} \times \text{Pedestrian}) + \gamma \text{Borough}
+$$
+
+```{r}
+#| label: model-fit
+
+# Fit the severity model. With an interaction, each driver-factor odds ratio applies
+# only to the reference victim type, so ref_victim chooses whose effects we read.
+fit_severity <- function(data, ref_victim = "Cyclist") {
+  # Identical rows are collapsed to counts: same estimates and intervals, far faster
+  counts <- data |>
+    mutate(person_type = relevel(person_type, ref = ref_victim)) |>
+    count(is_fatal, driver_factor, person_type, borough)
+  glm(
+    is_fatal ~ driver_factor * person_type + borough,
+    data = counts, weights = n,
+    family = binomial(link = "logit")
+  )
+}
+
+# Odds ratios for each factor (vs. Failure to Yield), separately for each victim type
+victim_odds_ratios <- function(data) {
+  map(c("Cyclist", "Pedestrian"), \(v) {
+    tidy(fit_severity(data, v), exponentiate = TRUE, conf.int = TRUE) |>
+      filter(str_starts(term, "driver_factor"), !str_detect(term, ":")) |>
+      mutate(victim = v, driver_factor = str_remove(term, "driver_factor"))
+  }) |>
+    bind_rows()
+}
+
+fit <- fit_severity(model_data)
+victim_ors <- victim_odds_ratios(model_data)
+```
+
+```{r}
+#| label: tbl-model
+#| tbl-cap: "Odds of death for each driver factor compared with failure to yield, adjusted for borough."
+
+victim_ors |>
+  mutate(
+    ci = paste0(number(conf.low, 0.01), " to ", number(conf.high, 0.01)),
+    estimate = number(estimate, 0.01),
+    p.value = pvalue(p.value)
+  ) |>
+  select(driver_factor, estimate, ci, p.value) |>
+  kable(
+    col.names = c("Driver Factor", "Odds Ratio", "95% CI", "p-value"),
+    align = "lrrr"
+  ) |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE) |>
+  pack_rows(index = table(fct_inorder(victim_ors$victim)))
+```
+
+```{r}
+#| label: tbl-interactions
+#| tbl-cap: "Victim-type effect and interaction terms from the same model. Interaction values are the pedestrian odds ratio divided by the cyclist odds ratio."
+
+tidy(fit, exponentiate = TRUE, conf.int = TRUE) |>
+  filter(str_detect(term, "person_type")) |>
+  mutate(
+    term = str_remove_all(term, "driver_factor|person_type"),
+    term = if_else(term == "Pedestrian", "Pedestrian vs. cyclist (failure-to-yield crashes)",
+                   str_replace(term, ":", " x ")),
+    ci = paste0(number(conf.low, 0.01), " to ", number(conf.high, 0.01)),
+    estimate = number(estimate, 0.01),
+    p.value = pvalue(p.value)
+  ) |>
+  select(term, estimate, ci, p.value) |>
+  kable(col.names = c("Term", "Odds Ratio or Ratio", "95% CI", "p-value"), align = "lrrr") |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = FALSE)
+```
+
+### 4.1 Interpreting the Main Effects: Does Factor Predict Severity?
+
+Using Failure to Yield as the reference category, @tbl-model reports separate odds ratios for cyclists and pedestrians, because the interaction means a single "average" effect does not exist:
+
+- **Impairment**: the largest effect for both groups. For cyclists, OR = 9.34 vs. failure to yield; for pedestrians, OR = 7.20. Both are significant at p < 0.001.
+- **Speeding**: also strong for both groups, OR = 3.59 for cyclists and OR = 5.53 for pedestrians.
+- **Inattention**: not significantly different from failure to yield for either group (OR = 0.89, p = 0.72 for cyclists; OR = 1.11, p = 0.40 for pedestrians).
+- **Pedestrian vs. cyclist in failure-to-yield crashes**: OR = 2.87 (p < 0.001). Pedestrians have about three times the baseline odds of dying when both crashes and factors are otherwise comparable.
+- **Other/None**: significant for both groups, with OR = 1.96 for cyclists and OR = 2.13 for pedestrians relative to failure to yield. This is the most ambiguous category: it pools crashes where the recorded factor was something outside the four studied categories (e.g., "backing unsafely", "illness") together with crashes where no factor was recorded at all. It is also by far the largest category, accounting for 48,833 of 96,906 observations (50.4%) and 607 of the 1,000 deaths (60.7%) in the modeled sample. A high odds ratio here is consistent with two readings that the unclassified residual category is genuinely more dangerous than failure to yield, or that missing or vague factor codes are more common in severe crashes (hit-and-run, single-vehicle, or cases where the driver could not be interviewed). This analysis cannot separate the two, which is why the four named factors should be read as the substantive findings and Other/None as a residual.
+
+### 4.2 Interpreting the Interaction Terms: Does the Effect Differ?
+
+To test whether the effect of each factor differs between pedestrians and cyclists, @tbl-interactions reports the interaction terms as ratios of odds ratios: the pedestrian OR divided by the cyclist OR. A ratio of 1 means the factor has the same relative effect on both groups.
+
+- **Impairment**: ratio = 0.77 (95% CI 0.27–2.43, p = 0.64)
+- **Speeding**: ratio = 1.54 (95% CI 0.61–4.10, p = 0.37)
+- **Inattention**: ratio = 1.26 (95% CI 0.60–2.49, p = 0.53)
+- **Other/None**: ratio = 1.09 (95% CI 0.57–1.94, p = 0.79)
+
+No interaction is statistically significant. That does not show the effects are equal; the confidence intervals are wide, especially for impairment and speeding. The reason is the small number of cyclist deaths: 161 cyclists were killed in the whole modeled sample, but only 6 of them in impairment crashes and 8 in speeding crashes. With cell counts that small, the ratio of pedestrian to cyclist odds ratios cannot be pinned down precisely, and the data are compatible with equal relative effects or with substantially smaller or larger relative effects for pedestrians. The crash-level bootstrap in @fig-interaction-forest gives a second estimate of the same imprecision — its intervals are similar in width to the model-based ones, which supports the conclusion that the uncertainty is a feature of the data rather than of the standard-error approximation.
+
+```{r}
+#| label: bootstrap
+
+# Bootstrap the interaction by resampling whole crashes, because people hurt in the
+# same crash are not independent. Rows are first collapsed to counts for speed:
+# a logistic regression on weighted counts gives the same estimates as on single rows.
+bootstrap_interactions <- function(data, reps = 1000, seed = 9750) {
+  set.seed(seed)
+  keys <- data |>
+    group_by(driver_factor, person_type, borough, is_fatal) |>
+    mutate(cell = cur_group_id()) |>
+    ungroup()
+  cells <- keys |>
+    distinct(cell, driver_factor, person_type, borough, is_fatal) |>
+    arrange(cell)
+  crash_index <- match(keys$collision_id, unique(keys$collision_id))
+  n_crashes <- max(crash_index)
+
+  map(seq_len(reps), \(r) {
+    # How many times each crash was drawn in this resample
+    draws <- tabulate(sample.int(n_crashes, replace = TRUE), nbins = n_crashes)
+    cells$n <- as.vector(rowsum(draws[crash_index], keys$cell))
+    boot_fit <- suppressWarnings(
+      glm(is_fatal ~ driver_factor * person_type + borough,
+          data = cells, weights = n, family = binomial())
+    )
+    estimates <- coef(boot_fit)
+    estimates <- estimates[str_detect(names(estimates), ":")]
+    tibble(rep = r, term = names(estimates), estimate = estimates)
+  }) |>
+    bind_rows()
+}
+
+boot_results <- bootstrap_interactions(model_data)
+```
+
+```{r}
+#| label: fig-interaction-forest
+#| fig-cap: "Pedestrian odds ratio divided by cyclist odds ratio, with 95% bootstrap intervals from resampling crashes. A value of 1 means the factor has the same relative effect on both groups."
+#| fig-width: 9
+#| fig-height: 4.5
+
+# Percentile intervals; exponentiating turns log-odds into ratios
+interaction_summary <- boot_results |>
+  group_by(term) |>
+  summarize(low = exp(quantile(estimate, 0.025)), high = exp(quantile(estimate, 0.975))) |>
+  mutate(
+    ratio = exp(coef(fit)[term]),
+    factor_name = str_remove_all(term, "driver_factor|:person_typePedestrian")
+  )
+
+ggplot(interaction_summary, aes(x = ratio, y = reorder(factor_name, ratio))) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray40") +
+  geom_linerange(aes(xmin = low, xmax = high), color = "#d62728", linewidth = 0.9) +
+  geom_point(size = 4, color = "#d62728") +
+  scale_x_log10() +
+  labs(
+    title = "Does the effect differ for pedestrians vs. cyclists?",
+    subtitle = "Below 1: smaller relative effect for pedestrians. Above 1: larger.",
+    x = "Ratio of odds ratios (log scale)",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"), panel.grid.major.y = element_blank())
+```
+
+### 4.3 Sensitivity Checks
+
+```{r}
+#| label: tbl-sensitivity
+#| tbl-cap: "Odds ratios vs. failure to yield (95% CI) under different choices about the sample."
+
+samples <- list(
+  "Main model" = model_data,
+  "Drop missing boroughs" = filter(model_data, borough != "Unknown") |> mutate(borough = fct_drop(borough)),
+  "Vehicle 1 not a bike" = filter(model_data, !vehicle1_is_bike)
+)
+
+imap(samples, \(d, label) victim_odds_ratios(d) |> mutate(sample = label, n = nrow(d))) |>
+  bind_rows() |>
+  filter(driver_factor %in% c("Speeding", "Impairment")) |>
+  mutate(
+    result = paste0(number(estimate, 0.01), " (", number(conf.low, 0.1), " to ",
+                    number(conf.high, 0.1), ")"),
+    column = paste(victim, driver_factor),
+    n = comma(n)
+  ) |>
+  select(sample, n, column, result) |>
+  pivot_wider(names_from = column, values_from = result) |>
+  kable(
+    col.names = c("Sample", "n", "Speeding", "Impairment", "Speeding", "Impairment"),
+    align = "lrrrrr"
+  ) |>
+  kable_styling(bootstrap_options = c("striped", "hover")) |>
+  add_header_above(c(" " = 2, "Cyclists" = 2, "Pedestrians" = 2))
+```
+
+**What the sensitivity checks show.** The bootstrap resamples whole crashes rather than individual people, because people injured in the same crash share the same driver, roadway, and weather; treating them as independent would understate uncertainty. The percentile intervals from 1,000 crash-level resamples are close to the model-based intervals in @tbl-interactions (slightly wider for some terms, narrower for others), and all still include 1, so the interaction conclusion does not depend on the standard-error approximation.
+
+The sample choices matter more, and not in the direction one might guess. Restricting to crashes with a recorded borough changes the cyclist estimates modestly (speeding from 3.59 to 4.50, impairment from 9.34 to 8.56) but moves the pedestrian estimates considerably: impairment falls from 7.20 to 4.22 and speeding from 5.53 to 3.22, and the cyclist confidence intervals become wider rather than narrower. Excluding crashes where the striking vehicle is coded as a bicycle barely moves the pedestrian estimates, but raises the cyclist odds ratios noticeably: speeding from 3.59 to 6.33, impairment from 9.34 to 12.42. That is the direction expected if misclassifying the bicycle as the "striking vehicle" attenuates the cyclist odds ratios toward 1. The ranking of impairment above speeding is stable across all three samples; what is not stable is the size of the effects.
+
+---
+
+## 5. Discussion, Uncertainty, and Limitations
+
+### 5.1 Answering the Specific Question
+
+1. **Does the reported contributing factor predict severity?** Yes. For both victim types, impairment and speeding are associated with several-fold higher odds of death than failure to yield, while inattention is indistinguishable from failure to yield. Impairment has the largest point estimate for both groups.
+2. **Does the effect differ for pedestrians vs. cyclists?** The data cannot settle this. No interaction term is statistically significant, but the confidence intervals are wide enough to include large differences in either direction, and cyclists make up only a small share of the fatalities. The defensible statement is that impairment and speeding are associated with higher odds of death" for both groups and that the data are compatible with equal relative effects, not that the effects have been shown to be equal.
+
+### 5.2 Uncertainty and Objections
+
+Several limitations and potential objections must be addressed:
+
+- **Police Reporting Bias**: Contributing factors are assigned by police officers at the scene. Impairment is systematically under-recorded without mandatory blood testing, and "inattention" is often used as a catch-all when no other cause is clear. Attenuation bias from misclassification could downward-bias the inattention and impairment odds ratios.
+- **Binary Outcome Limitation**: `person_injury` only distinguishes `"Injured"` from `"Killed"`. We cannot distinguish minor scrapes from catastrophic traumatic brain injuries, which limits the severity resolution.
+- **Missing boroughs and unlocated crashes**: ~21,000 observations had no recorded borough. They were kept as an "Unknown" level rather than dropped, but if those records represent a distinct kind of crash (hit-and-run, bridge approaches) the "Unknown" coefficient absorbs some of that difference, and the factor effects for those crashes are less well characterized than for located ones.
+- **Vehicle 1 may be the bicycle**: When the cyclist is the first vehicle coded, the "driver factor" for that row may describe the cyclist rather than a motorist. Excluding those rows in §4.3 raises the cyclist odds ratios (speeding from 3.59 to 6.33; impairment from 9.34 to 12.42) while leaving the pedestrian estimates nearly unchanged, consistent with the coding error attenuating the cyclist results toward 1. The cyclist estimates in @tbl-model should therefore be read as conservative, and the reported pedestrian–cyclist interaction ratios may be overstated for the same reason.
+- **Age not controlled**: Older pedestrians have much higher case-fatality rates in prior work, so the pedestrian–cyclist gap and the interaction terms may partly reflect age composition rather than group-specific vulnerability. Adding person_age (available on the Persons table) is the most direct next step, and would also test whether the pedestrian–cyclist gap is really an age effect.
+- **Confounding by Impact Speed**: Speeding and impairment likely operate partly *through* higher impact speed, which is not directly measured. Future models should incorporate pre-crash speed or vehicle type to isolate direct effects.
+
+### 5.3 Tie-Back to the Overarching Question
+
+Returning to the team's overarching question, **Who gets hurt? Injury severity in NYC pedestrian and bicycle collisions**, this analysis contributes the behavioral dimension of the answer. Among crashes with a recorded factor, impairment and speeding are associated with several-fold higher odds of death than routine traffic errors, for pedestrians and cyclists alike, and these associations survive every sensitivity check in §4.3. The comparison to the team's other sub-questions is complementary rather than competitive: this model controls only for borough and does not test vehicle type or street design directly, so it cannot rank behavior against place. The practical implication is narrow but useful: interventions aimed at speed and impairment target the crashes most likely to turn fatal, whereas a focus on inattention alone would reach a large volume of crashes with a much smaller severity payoff.
+
+---
+
+## References
+
+- Tefft, B. C. (2013). Impact speed and a pedestrian's risk of severe injury or death. *Accident Analysis & Prevention*, 50, 871–878.
+- New York City Open Data. *Motor Vehicle Collisions – Crashes, Persons*. Socrata API.
+
+## External Resources and AI Use
+
+- **Claude (Anthropic)**: used to debug the httr2 chunked download function, to rewrite the modeling and table code, to design the crash-level bootstrap and the plotly borough selector, and to comment on an earlier draft of this report. All data, estimates, and conclusions were checked against the downloaded NYC Open Data files before inclusion.
+- **NYC Open Data (Socrata)**: Crashes and Persons tables, accessed via the public API; used as described in §2.
+- **Package documentation**: httr2, dplyr, broom, knitr, kableExtra, plotly vignettes and reference pages.
+- **Tefft (2013)**: cited for the speed–severity motivation in §1.1.

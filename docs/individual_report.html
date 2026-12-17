@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Nuzat Chowdhury">
+<meta name="dcterms.date" content="2026-12-16">
+
+<title>The Lethality of Driver Behavior: Driver Contributing Factors and Injury Severity Among NYC Pedestrians and Cyclists – STA 9750 Submission Material</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-221fb94c3ec07aa7e68c2d5abc4fc18e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">STA 9750 Submission Material</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction-and-overarching-question" id="toc-introduction-and-overarching-question" class="nav-link active" data-scroll-target="#introduction-and-overarching-question">1. Introduction and Overarching Question</a>
+  <ul class="collapse">
+  <li><a href="#motivation-and-prior-literature" id="toc-motivation-and-prior-literature" class="nav-link" data-scroll-target="#motivation-and-prior-literature">1.1 Motivation and Prior Literature</a></li>
+  </ul></li>
+  <li><a href="#data-acquisition-and-processing" id="toc-data-acquisition-and-processing" class="nav-link" data-scroll-target="#data-acquisition-and-processing">2. Data Acquisition and Processing</a>
+  <ul class="collapse">
+  <li><a href="#data-acquisition-via-the-nyc-open-data-api" id="toc-data-acquisition-via-the-nyc-open-data-api" class="nav-link" data-scroll-target="#data-acquisition-via-the-nyc-open-data-api">2.1 Data Acquisition via the NYC Open Data API</a></li>
+  <li><a href="#data-cleaning-feature-engineering-and-quality-control" id="toc-data-cleaning-feature-engineering-and-quality-control" class="nav-link" data-scroll-target="#data-cleaning-feature-engineering-and-quality-control">2.2 Data Cleaning, Feature Engineering, and Quality Control</a></li>
+  <li><a href="#data-quality-check-who-is-missing-a-borough" id="toc-data-quality-check-who-is-missing-a-borough" class="nav-link" data-scroll-target="#data-quality-check-who-is-missing-a-borough">2.3 Data Quality Check: Who Is Missing a Borough?</a></li>
+  </ul></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">3. Exploratory Data Analysis</a></li>
+  <li><a href="#data-analysis-and-modeling" id="toc-data-analysis-and-modeling" class="nav-link" data-scroll-target="#data-analysis-and-modeling">4. Data Analysis and Modeling</a>
+  <ul class="collapse">
+  <li><a href="#interpreting-the-main-effects-does-factor-predict-severity" id="toc-interpreting-the-main-effects-does-factor-predict-severity" class="nav-link" data-scroll-target="#interpreting-the-main-effects-does-factor-predict-severity">4.1 Interpreting the Main Effects: Does Factor Predict Severity?</a></li>
+  <li><a href="#interpreting-the-interaction-terms-does-the-effect-differ" id="toc-interpreting-the-interaction-terms-does-the-effect-differ" class="nav-link" data-scroll-target="#interpreting-the-interaction-terms-does-the-effect-differ">4.2 Interpreting the Interaction Terms: Does the Effect Differ?</a></li>
+  <li><a href="#sensitivity-checks" id="toc-sensitivity-checks" class="nav-link" data-scroll-target="#sensitivity-checks">4.3 Sensitivity Checks</a></li>
+  </ul></li>
+  <li><a href="#discussion-uncertainty-and-limitations" id="toc-discussion-uncertainty-and-limitations" class="nav-link" data-scroll-target="#discussion-uncertainty-and-limitations">5. Discussion, Uncertainty, and Limitations</a>
+  <ul class="collapse">
+  <li><a href="#answering-the-specific-question" id="toc-answering-the-specific-question" class="nav-link" data-scroll-target="#answering-the-specific-question">5.1 Answering the Specific Question</a></li>
+  <li><a href="#uncertainty-and-objections" id="toc-uncertainty-and-objections" class="nav-link" data-scroll-target="#uncertainty-and-objections">5.2 Uncertainty and Objections</a></li>
+  <li><a href="#tie-back-to-the-overarching-question" id="toc-tie-back-to-the-overarching-question" class="nav-link" data-scroll-target="#tie-back-to-the-overarching-question">5.3 Tie-Back to the Overarching Question</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#external-resources-and-ai-use" id="toc-external-resources-and-ai-use" class="nav-link" data-scroll-target="#external-resources-and-ai-use">External Resources and AI Use</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Lethality of Driver Behavior: Driver Contributing Factors and Injury Severity Among NYC Pedestrians and Cyclists</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Nuzat Chowdhury </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-and-overarching-question" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-and-overarching-question">1. Introduction and Overarching Question</h2>
+<p>Traffic collisions remain a persistent public health crisis in dense urban environments, and New York City is no exception. Understanding not just <em>how often</em> crashes happen, but <em>who gets hurt and how severely</em>, is essential for designing effective street safety interventions, prioritizing emergency response resources, and advancing equitable urban infrastructure policy.</p>
+<p>The overarching question (OQ) motivating our team’s project is: <strong>Who gets hurt? Injury severity in NYC pedestrian and bicycle collisions.</strong></p>
+<p>Our team divided the analysis into six specialized sub-questions, each grounded in prior literature. My specific question (SQ) focuses on the role of human error and risky driving behavior: <strong>Does the reported contributing factor (inattention, failure to yield, speeding, impairment) predict crash severity, and does the effect differ for pedestrians versus cyclists?</strong></p>
+<section id="motivation-and-prior-literature" class="level3">
+<h3 class="anchored" data-anchor-id="motivation-and-prior-literature">1.1 Motivation and Prior Literature</h3>
+<p>The motivation for this specific question stems directly from prior research on pedestrian trauma. A 2013 study by Tefft demonstrated that higher impact speeds dramatically increase the likelihood of severe pedestrian injury or death, establishing that kinetic energy is a primary determinant of crash severity. Similarly, alcohol and drug impairment impair driver reaction times and judgment, leading to higher-energy impacts and delayed braking. Failure to yield and inattention represent more routine traffic errors; whether these errors carry the same lethal weight as speeding or impairment is a critical empirical question.</p>
+<p>Furthermore, distinguishing between pedestrians and cyclists is essential. While both groups are vulnerable road users, cyclists typically travel at higher speeds, are positioned further from the curb, and may wear helmets, whereas pedestrians are entirely unprotected. By answering this question, my analysis contributes a direct behavioral dimension to our team’s overarching portrait of crash severity, informing public safety campaigns that target dangerous driving behaviors rather than blaming vulnerable road users.</p>
+<hr>
+</section>
+</section>
+<section id="data-acquisition-and-processing" class="level2">
+<h2 class="anchored" data-anchor-id="data-acquisition-and-processing">2. Data Acquisition and Processing</h2>
+<section id="data-acquisition-via-the-nyc-open-data-api" class="level3">
+<h3 class="anchored" data-anchor-id="data-acquisition-via-the-nyc-open-data-api">2.1 Data Acquisition via the NYC Open Data API</h3>
+<p>To ensure reproducibility, the data for this analysis was acquired programmatically from the New York City Open Data API (Socrata) using the <code>httr2</code> package in R. Two endpoints were used in the final analysis:</p>
+<ol type="1">
+<li><strong>Motor Vehicle Collisions – Crashes (<code>h9gi-nx95</code>)</strong>: crash-level metadata, including date, borough, vehicle type (vehicle_type_code1), and the primary contributing factor (contributing_factor_vehicle_1).</li>
+<li><strong>Motor Vehicle Collisions – Persons (<code>f55k-p6yu</code>)</strong>: person-level records, including person_type, person_injury, and contributing_factor_1/2.</li>
+</ol>
+<p>Vehicle type is already on the Crashes table, which keeps the join many-to-one (several people can share one crash), so each injured person is counted exactly once.</p>
+<p>Because the <code>persons</code> dataset contains millions of rows, a single API request frequently hits server timeout limits and offset caps. To solve this, I implemented a chunked download function (<code>load_nyc_collisions_chunked</code>) that queries the API one month at a time using server-side <code>$where</code> date filters, <code>$order = ":id"</code> for stable pagination, and <code>$limit</code>/<code>$offset</code> pagination. The function incorporates <code>req_timeout(120)</code> and <code>req_retry(max_tries = 5, backoff = \(n) 2^n)</code> to handle transient network failures, and saves completed monthly chunks locally before binding them into a final CSV cache.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Download one NYC Open Data table month by month, caching each month and the final file.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   dataset_id  Socrata ID, e.g. "h9gi-nx95"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   name        name used for the cached files</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   start, end  date range (end is exclusive)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   select_cols optional character vector of columns to request</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   page_size   rows per request</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>load_nyc_collisions_chunked <span class="ot">&lt;-</span> <span class="cf">function</span>(dataset_id, name,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">start =</span> <span class="st">"2019-01-01"</span>, <span class="at">end =</span> <span class="st">"2026-01-01"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">select_cols =</span> <span class="cn">NULL</span>, <span class="at">page_size =</span> <span class="dv">50000</span>) {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  final_file <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(DATA_DIR, <span class="fu">paste0</span>(name, <span class="st">".csv"</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>fs<span class="sc">::</span><span class="fu">file_exists</span>(final_file)) {</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    chunk_dir <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(DATA_DIR, <span class="fu">paste0</span>(name, <span class="st">"_chunks"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    fs<span class="sc">::</span><span class="fu">dir_create</span>(chunk_dir)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    base_url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"https://data.cityofnewyork.us/resource/"</span>, dataset_id, <span class="st">".csv"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Monthly boundaries for chunked API requests</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    bounds <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">as.Date</span>(start), <span class="fu">as.Date</span>(end), <span class="at">by =</span> <span class="st">"month"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">tail</span>(bounds, <span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fu">as.Date</span>(end)) bounds <span class="ot">&lt;-</span> <span class="fu">c</span>(bounds, <span class="fu">as.Date</span>(end))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">length</span>(bounds) <span class="sc">-</span> <span class="dv">1</span>)) {</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      chunk_file <span class="ot">&lt;-</span> fs<span class="sc">::</span><span class="fu">path</span>(chunk_dir, <span class="fu">paste0</span>(name, <span class="st">"_"</span>, <span class="fu">format</span>(bounds[i], <span class="st">"%Y-%m"</span>), <span class="st">".csv"</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (fs<span class="sc">::</span><span class="fu">file_exists</span>(chunk_file)) <span class="cf">next</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>      where_clause <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"crash_date &gt;= '%sT00:00:00' AND crash_date &lt; '%sT00:00:00'"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        bounds[i], bounds[i <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      pages  <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>      offset <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>      <span class="cf">repeat</span> {</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        req <span class="ot">&lt;-</span> <span class="fu">request</span>(base_url) <span class="sc">|&gt;</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>          <span class="fu">req_url_query</span>(</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">$where</span><span class="st">`</span>  <span class="ot">=</span> where_clause,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">$order</span><span class="st">`</span>  <span class="ot">=</span> <span class="st">":id"</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">$limit</span><span class="st">`</span>  <span class="ot">=</span> page_size,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">$offset</span><span class="st">`</span> <span class="ot">=</span> offset</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>          )</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(select_cols)) {</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>          req <span class="ot">&lt;-</span> req <span class="sc">|&gt;</span> <span class="fu">req_url_query</span>(<span class="st">`</span><span class="at">$select</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste</span>(select_cols, <span class="at">collapse =</span> <span class="st">","</span>))</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        page <span class="ot">&lt;-</span> req <span class="sc">|&gt;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>          <span class="fu">req_timeout</span>(<span class="dv">120</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>          <span class="fu">req_retry</span>(<span class="at">max_tries =</span> <span class="dv">5</span>, <span class="at">retry_on_failure =</span> <span class="cn">TRUE</span>, <span class="at">backoff =</span> \(n) <span class="dv">2</span><span class="sc">^</span>n) <span class="sc">|&gt;</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>          <span class="fu">req_perform</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>          <span class="fu">resp_body_string</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>          <span class="fu">read_csv</span>(<span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="fu">col_character</span>()))</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        pages[[<span class="fu">length</span>(pages) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> page</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="fu">nrow</span>(page) <span class="sc">&lt;</span> page_size) <span class="cf">break</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>        offset <span class="ot">&lt;-</span> offset <span class="sc">+</span> page_size</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Sys.sleep</span>(<span class="fl">0.3</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>      <span class="fu">bind_rows</span>(pages) <span class="sc">|&gt;</span> <span class="fu">write_csv</span>(chunk_file)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>      <span class="fu">message</span>(<span class="fu">sprintf</span>(<span class="st">"%s: finished %s"</span>, name, <span class="fu">format</span>(bounds[i], <span class="st">"%Y-%m"</span>)))</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>      <span class="fu">Sys.sleep</span>(<span class="fl">0.3</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    fs<span class="sc">::</span><span class="fu">dir_ls</span>(chunk_dir, <span class="at">glob =</span> <span class="st">"*.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>      <span class="fu">map</span>(\(f) <span class="fu">read_csv</span>(f, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="fu">col_character</span>()))) <span class="sc">|&gt;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>      <span class="fu">bind_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>      <span class="fu">write_csv</span>(final_file)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_csv</span>(final_file, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="data-cleaning-feature-engineering-and-quality-control" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-feature-engineering-and-quality-control">2.2 Data Cleaning, Feature Engineering, and Quality Control</h3>
+<p>Raw collision records required extensive cleaning and quality assessment before modeling:</p>
+<ol type="1">
+<li><strong>Filtering Vulnerable Road Users</strong>: The <code>persons</code> dataset was filtered to <code>person_type %in% c("Pedestrian", "Bicyclist")</code>, dropping motor vehicle occupants. The label <code>"Bicyclist"</code> was standardized to <code>"Cyclist"</code> for readability.</li>
+<li><strong>Outcome Variable Construction (<code>is_fatal</code>)</strong>: Quality assessment of <code>persons$person_injury</code> revealed three recorded categories across ~2.94 million rows: <code>"Injured"</code> (363,656), <code>"Killed"</code> (1,855), and <code>"Unspecified"</code> (2,574,329). Because <code>"Unspecified"</code> lacks a known outcome and imputing it would severely distort fatality rates, those records were excluded via listwise deletion. The remaining outcomes were converted into a binary variable (<code>0 = Injured</code>, <code>1 = Killed</code>).</li>
+<li><strong>Normalizing Free-Text Contributing Factors</strong>: The crash table contains dozens of inconsistent free-text strings in <code>contributing_factor_vehicle_1</code> (e.g., <code>"Driver Inattention/Distraction"</code>, <code>"Unsafe Speed"</code>, <code>"Alcohol Involvement"</code>, <code>"Failure to Yield to Pedestrian"</code>). I wrote a vectorized <code>clean_factor()</code> function using <code>stringr</code> regex patterns to collapse these into four substantive categories—<strong>Inattention</strong>, <strong>Failure to Yield</strong>, <strong>Speeding</strong>, and <strong>Impairment</strong>—with all other or missing entries grouped into <code>"Other/None"</code>.</li>
+<li><strong>Missingness and Kept Rows</strong>: clean_factor() assigns all missing or unrecognized contributing factors to “Other/None”, so driver_factor is never NA. The only variable with substantial missingness is borough. Rather than dropping those rows, replace_na(borough, “Unknown”) keeps them as their own level. This gives a modeled sample of n = 96,906 instead of the 75,936 that listwise deletion on borough would have left. Section 2.3 checks whether the 20,970 unlocated records differ from the located ones.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Each call downloads only if the cached file does not exist yet</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>crashes <span class="ot">&lt;-</span> <span class="fu">load_nyc_collisions_chunked</span>(<span class="st">"h9gi-nx95"</span>, <span class="st">"crashes"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>persons <span class="ot">&lt;-</span> <span class="fu">load_nyc_collisions_chunked</span>(<span class="st">"f55k-p6yu"</span>, <span class="st">"persons"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Regex normalization of driver contributing factors</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>clean_factor <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">str_to_lower</span>(x)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_detect</span>(x, <span class="st">"inattention|distract|cell ?phone|texting|fatigue|drowsy"</span>) <span class="sc">~</span> <span class="st">"Inattention"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_detect</span>(x, <span class="st">"yield|right of way"</span>)                                      <span class="sc">~</span> <span class="st">"Failure to Yield"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_detect</span>(x, <span class="st">"speed|too fast"</span>)                                          <span class="sc">~</span> <span class="st">"Speeding"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">str_detect</span>(x, <span class="st">"alcohol|drug|impair|intoxicat"</span>)                           <span class="sc">~</span> <span class="st">"Impairment"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Other/None"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean crash-level table.</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Missing boroughs are kept as "Unknown" so that glm() does not silently drop those rows.</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Vehicle 1 can be the bicycle itself, in which case the factor may describe the cyclist.</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>crash_clean <span class="ot">&lt;-</span> crashes <span class="sc">|&gt;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">driver_factor =</span> <span class="fu">clean_factor</span>(contributing_factor_vehicle_1),</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">borough =</span> <span class="fu">replace_na</span>(borough, <span class="st">"Unknown"</span>),</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">vehicle1_is_bike =</span> <span class="fu">str_detect</span>(</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_to_lower</span>(<span class="fu">replace_na</span>(vehicle_type_code1, <span class="st">""</span>)),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">"^(bike|bicycle|e-? ?bi)"</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(collision_id, crash_date, borough, driver_factor, vehicle1_is_bike)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean person-level table</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>victims <span class="ot">&lt;-</span> persons <span class="sc">|&gt;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(person_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Pedestrian"</span>, <span class="st">"Bicyclist"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(person_injury <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Injured"</span>, <span class="st">"Killed"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_fatal =</span> <span class="fu">if_else</span>(person_injury <span class="sc">==</span> <span class="st">"Killed"</span>, <span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">person_type =</span> <span class="fu">if_else</span>(person_type <span class="sc">==</span> <span class="st">"Bicyclist"</span>, <span class="st">"Cyclist"</span>, <span class="st">"Pedestrian"</span>)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Join and set factor levels. The first level listed is the model's reference category.</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>FACTOR_LEVELS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Failure to Yield"</span>, <span class="st">"Inattention"</span>, <span class="st">"Speeding"</span>, <span class="st">"Impairment"</span>, <span class="st">"Other/None"</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>model_data <span class="ot">&lt;-</span> victims <span class="sc">|&gt;</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">inner_join</span>(crash_clean, <span class="at">by =</span> <span class="st">"collision_id"</span>, <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">"_person"</span>, <span class="st">""</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_fatal =</span> <span class="fu">factor</span>(is_fatal, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Injured"</span>, <span class="st">"Killed"</span>)),</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">driver_factor =</span> <span class="fu">factor</span>(driver_factor, <span class="at">levels =</span> FACTOR_LEVELS),</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">person_type =</span> <span class="fu">factor</span>(person_type, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Cyclist"</span>, <span class="st">"Pedestrian"</span>)),</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">borough =</span> <span class="fu">factor</span>(borough)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="data-quality-check-who-is-missing-a-borough" class="level3">
+<h3 class="anchored" data-anchor-id="data-quality-check-who-is-missing-a-borough">2.3 Data Quality Check: Who Is Missing a Borough?</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">borough_status =</span> <span class="fu">if_else</span>(borough <span class="sc">==</span> <span class="st">"Unknown"</span>, <span class="st">"Borough missing"</span>, <span class="st">"Borough recorded"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(borough_status, person_type) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">killed =</span> <span class="fu">sum</span>(is_fatal <span class="sc">==</span> <span class="st">"Killed"</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">risky =</span> <span class="fu">mean</span>(driver_factor <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Speeding"</span>, <span class="st">"Impairment"</span>)),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rate =</span> <span class="fu">percent</span>(killed <span class="sc">/</span> n, <span class="at">accuracy =</span> <span class="fl">0.01</span>), <span class="at">risky =</span> <span class="fu">percent</span>(risky, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">n =</span> <span class="fu">comma</span>(n), <span class="at">killed =</span> <span class="fu">comma</span>(killed)) <span class="sc">|&gt;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(borough_status, person_type, n, killed, rate, risky) <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Borough Status"</span>, <span class="st">"Victim Type"</span>, <span class="st">"Injured or Killed"</span>, <span class="st">"Killed"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Fatality Rate"</span>, <span class="st">"Speeding or Impairment"</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"llrrrr"</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-missing" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Records with and without a recorded borough.
+</figcaption>
+<div aria-describedby="tbl-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Borough Status</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Victim Type</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Injured or Killed</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Killed</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Fatality Rate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Speeding or Impairment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Borough missing</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">8,057</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0.58%</td>
+<td style="text-align: right;">3.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Borough missing</td>
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">12,913</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">2.22%</td>
+<td style="text-align: right;">3.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Borough recorded</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">27,321</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">0.42%</td>
+<td style="text-align: right;">2.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Borough recorded</td>
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">48,615</td>
+<td style="text-align: right;">552</td>
+<td style="text-align: right;">1.14%</td>
+<td style="text-align: right;">2.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>What the table shows.</strong> Records with no recorded borough are noticeably deadlier than located ones for both victim types: 2.22% vs.&nbsp;1.14% for pedestrians, and 0.58% vs.&nbsp;0.42% for cyclists. They are also more likely to carry a speeding or impairment factor. Two explanations are plausible: hit-and-run crashes, where the location or vehicle is not fully documented, and crashes on highways and bridge approaches, which may be over-represented in the unlocated pool and carry higher speeds. Dropping these rows, as a default glm() would, removes a disproportionately severe slice of crashes, and it does move the estimates — for pedestrians, impairment falls from 7.20 to 4.22 and speeding from 5.53 to 3.22 (§4.3), while the cyclist speeding odds ratio moves the other way.</p>
+<hr>
+</section>
+</section>
+<section id="exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">3. Exploratory Data Analysis</h2>
+<p>Before fitting a regression model, exploratory data analysis was used to characterize the structure and irregularities of the cleaned data. As shown in <a href="#tbl-eda" class="quarto-xref">Table&nbsp;2</a> and <a href="#fig-fatality-rates" class="quarto-xref">Figure&nbsp;1</a>, fatality rates vary sharply by both driver factor and victim type.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>factor_summary <span class="ot">&lt;-</span> model_data <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(driver_factor <span class="sc">!=</span> <span class="st">"Other/None"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(driver_factor, person_type) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">killed =</span> <span class="fu">sum</span>(is_fatal <span class="sc">==</span> <span class="st">"Killed"</span>),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_killed =</span> (killed <span class="sc">/</span> n) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>factor_summary <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(driver_factor), person_type) <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">n =</span> <span class="fu">comma</span>(n), <span class="at">killed =</span> <span class="fu">comma</span>(killed),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">pct_killed =</span> <span class="fu">percent</span>(pct_killed, <span class="at">accuracy =</span> <span class="fl">0.01</span>, <span class="at">scale =</span> <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Driver Factor"</span>, <span class="st">"Victim Type"</span>, <span class="st">"Injured or Killed"</span>, <span class="st">"Killed"</span>, <span class="st">"Fatality Rate"</span>),</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"llrrr"</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collapse_rows</span>(<span class="at">columns =</span> <span class="dv">1</span>, <span class="at">valign =</span> <span class="st">"middle"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-eda" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Fatality rates among injured or killed pedestrians and cyclists, by driver factor.
+</figcaption>
+<div aria-describedby="tbl-eda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Driver Factor</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Victim Type</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Injured or Killed</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Killed</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Fatality Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; vertical-align: middle !important;">Impairment</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.73%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">371</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5.66%</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; vertical-align: middle !important;">Speeding</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">753</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.06%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">1,325</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">4.30%</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; vertical-align: middle !important;">Inattention</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">10,932</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.26%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">15,658</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">0.91%</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; vertical-align: middle !important;">Failure to Yield</td>
+<td style="text-align: left;">Cyclist</td>
+<td style="text-align: right;">4,439</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.29%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pedestrian</td>
+<td style="text-align: right;">14,375</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">0.81%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The EDA reveals three critical patterns:</p>
+<ol type="1">
+<li><strong>Impairment and Speeding Dominate Lethality</strong>: Crashes with an impaired driver produce fatality rates about 6–11 times those of failure-to-yield or inattention crashes. Speeding sits in between, with pedestrians killed at about 5 times the failure-to-yield rate. Exact rates are in <a href="#tbl-eda" class="quarto-xref">Table&nbsp;2</a>.</li>
+<li><strong>Pedestrian Vulnerability Gap</strong>: Across every factor, pedestrians have higher fatality rates than cyclists. Plausible explanations include lack of helmet protection and different impact geometry; age is another candidate (§5.2). This analysis does not separate those explanations, so the gap is descriptive.</li>
+<li><strong>Sample Size Distribution</strong>: Inattention and failure to yield account for the large majority of injured or killed vulnerable road users with one of the four named factors, while impairment is rare (hundreds of victims across the whole period). Only a handful of cyclists were killed in impairment crashes, so the cyclist impairment estimate in §4 is the least precise number in the table.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fatality rate by factor and victim type for one borough (or the whole city)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>summarize_rates <span class="ot">&lt;-</span> <span class="cf">function</span>(data, area) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (area <span class="sc">!=</span> <span class="st">"All boroughs"</span>) data <span class="ot">&lt;-</span> <span class="fu">filter</span>(data, borough <span class="sc">==</span> area)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(driver_factor <span class="sc">!=</span> <span class="st">"Other/None"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">driver_factor =</span> <span class="fu">fct_drop</span>(driver_factor)) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(driver_factor, person_type, <span class="at">.drop =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">killed =</span> <span class="fu">sum</span>(is_fatal <span class="sc">==</span> <span class="st">"Killed"</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">pct_killed =</span> <span class="fu">if_else</span>(n <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">100</span> <span class="sc">*</span> killed <span class="sc">/</span> n, <span class="dv">0</span>),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">area =</span> area,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">hover =</span> <span class="fu">paste0</span>(driver_factor, <span class="st">", "</span>, person_type, <span class="st">"&lt;br&gt;"</span>, <span class="fu">round</span>(pct_killed, <span class="dv">2</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"% killed&lt;br&gt;"</span>, <span class="fu">comma</span>(killed), <span class="st">" of "</span>, <span class="fu">comma</span>(n))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>areas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"All boroughs"</span>, <span class="fu">levels</span>(model_data<span class="sc">$</span>borough))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>rates_by_area <span class="ot">&lt;-</span> <span class="fu">map</span>(areas, \(a) <span class="fu">summarize_rates</span>(model_data, a)) <span class="sc">|&gt;</span> <span class="fu">bind_rows</span>()</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>victim_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cyclist"</span> <span class="ot">=</span> <span class="st">"#2ca02c"</span>, <span class="st">"Pedestrian"</span> <span class="ot">=</span> <span class="st">"#1f77b4"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Add one pair of bars per area; the menu then shows one pair at a time</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>rate_plot <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (a <span class="cf">in</span> areas) {</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">names</span>(victim_colors)) {</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    rate_plot <span class="ot">&lt;-</span> rate_plot <span class="sc">|&gt;</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">add_bars</span>(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> <span class="fu">filter</span>(rates_by_area, area <span class="sc">==</span> a, person_type <span class="sc">==</span> v),</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="sc">~</span>pct_killed, <span class="at">y =</span> <span class="sc">~</span>driver_factor, <span class="at">name =</span> v,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">marker =</span> <span class="fu">list</span>(<span class="at">color =</span> victim_colors[[v]]),</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">hovertext =</span> <span class="sc">~</span>hover, <span class="at">hoverinfo =</span> <span class="st">"text"</span>, <span class="at">textposition =</span> <span class="st">"none"</span>,</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        <span class="at">visible =</span> (a <span class="sc">==</span> <span class="st">"All boroughs"</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>menu_buttons <span class="ot">&lt;-</span> <span class="fu">map</span>(areas, \(a) <span class="fu">list</span>(</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"update"</span>,</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">str_to_title</span>(a),</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">args =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">visible =</span> <span class="fu">as.list</span>(<span class="fu">rep</span>(areas <span class="sc">==</span> a, <span class="at">each =</span> <span class="fu">length</span>(victim_colors)))))</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>rate_plot <span class="sc">|&gt;</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">barmode =</span> <span class="st">"group"</span>,</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"% killed (among injured or killed)"</span>, <span class="at">rangemode =</span> <span class="st">"tozero"</span>),</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">""</span>),</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend =</span> <span class="fu">list</span>(<span class="at">orientation =</span> <span class="st">"h"</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.2</span>),</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">updatemenus =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">buttons =</span> menu_buttons, <span class="at">x =</span> <span class="dv">1</span>, <span class="at">xanchor =</span> <span class="st">"right"</span>, <span class="at">y =</span> <span class="fl">1.15</span>))</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">config</span>(<span class="at">displayModeBar =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="fig-fatality-rates" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fatality-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-4e793349fc713eee948f" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-4e793349fc713eee948f">{"x":{"visdat":{"54d059116ac3":["function () ","plotlyVisDat"],"54d06e825c75":["function () ","data"],"54d07bfb227d":["function () ","data"],"54d01c2a323a":["function () ","data"],"54d046b42578":["function () ","data"],"54d01409496f":["function () ","data"],"54d0de2dc":["function () ","data"],"54d0367317a7":["function () ","data"],"54d0461032f4":["function () ","data"],"54d0795c5e97":["function () ","data"],"54d0267c453d":["function () ","data"],"54d02e1c6acb":["function () ","data"],"54d03acf34bd":["function () ","data"],"54d0546f2a97":["function () ","data"],"54d02f595696":["function () ","data"]},"cur_data":"54d02f595696","attrs":{"54d06e825c75":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":true,"inherit":true},"54d07bfb227d":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":true,"inherit":true},"54d01c2a323a":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d046b42578":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d01409496f":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0de2dc":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0367317a7":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0461032f4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0795c5e97":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0267c453d":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d02e1c6acb":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d03acf34bd":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d0546f2a97":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true},"54d02f595696":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4"},"hovertext":{},"hoverinfo":"text","textposition":"none","visible":false,"inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"barmode":"group","xaxis":{"domain":[0,1],"automargin":true,"title":"% killed (among injured or killed)","rangemode":"tozero"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","type":"category","categoryorder":"array","categoryarray":["Failure to Yield","Inattention","Speeding","Impairment"]},"legend":{"orientation":"h","y":-0.20000000000000001},"updatemenus":[{"buttons":[{"method":"update","label":"All Boroughs","args":[{"visible":[true,true,false,false,false,false,false,false,false,false,false,false,false,false]}]},{"method":"update","label":"Bronx","args":[{"visible":[false,false,true,true,false,false,false,false,false,false,false,false,false,false]}]},{"method":"update","label":"Brooklyn","args":[{"visible":[false,false,false,false,true,true,false,false,false,false,false,false,false,false]}]},{"method":"update","label":"Manhattan","args":[{"visible":[false,false,false,false,false,false,true,true,false,false,false,false,false,false]}]},{"method":"update","label":"Queens","args":[{"visible":[false,false,false,false,false,false,false,false,true,true,false,false,false,false]}]},{"method":"update","label":"Staten Island","args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,false,false]}]},{"method":"update","label":"Unknown","args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,true,true]}]}],"x":1,"xanchor":"right","y":1.1499999999999999}],"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[0.29285875197116468,0.25612879619465789,1.0624169986719787,2.7272727272727271],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(31,119,180,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0.29% killed<br>13 of 4,439","Inattention, Cyclist<br>0.26% killed<br>28 of 10,932","Speeding, Cyclist<br>1.06% killed<br>8 of 753","Impairment, Cyclist<br>2.73% killed<br>6 of 220"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":true,"orientation":"h","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.81391304347826088,0.91327117128624347,4.3018867924528301,5.6603773584905657],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(255,127,14,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>0.81% killed<br>117 of 14,375","Inattention, Pedestrian<br>0.91% killed<br>143 of 15,658","Speeding, Pedestrian<br>4.3% killed<br>57 of 1,325","Impairment, Pedestrian<br>5.66% killed<br>21 of 371"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":true,"orientation":"h","error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.62695924764890287,0.25062656641604009,3.125,0],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(44,160,44,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0.63% killed<br>2 of 319","Inattention, Cyclist<br>0.25% killed<br>2 of 798","Speeding, Cyclist<br>3.12% killed<br>3 of 96","Impairment, Cyclist<br>0% killed<br>0 of 14"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.77565632458233891,0.95744680851063835,2.3076923076923075,2.2727272727272729],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(214,39,40,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>0.78% killed<br>13 of 1,676","Inattention, Pedestrian<br>0.96% killed<br>18 of 1,880","Speeding, Pedestrian<br>2.31% killed<br>6 of 260","Impairment, Pedestrian<br>2.27% killed<br>1 of 44"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.2288329519450801,0.37225042301184436,1.7441860465116279,3.3898305084745761],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(148,103,189,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0.23% killed<br>3 of 1,311","Inattention, Cyclist<br>0.37% killed<br>11 of 2,955","Speeding, Cyclist<br>1.74% killed<br>3 of 172","Impairment, Cyclist<br>3.39% killed<br>2 of 59"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[1.2119503945885006,0.66716085989621943,2.9508196721311477,2.1052631578947367],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(140,86,75,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>1.21% killed<br>43 of 3,548","Inattention, Pedestrian<br>0.67% killed<br>27 of 4,047","Speeding, Pedestrian<br>2.95% killed<br>9 of 305","Impairment, Pedestrian<br>2.11% killed<br>2 of 95"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0,0.21707670043415339,0.60240963855421692,1.9607843137254901],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(227,119,194,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0% killed<br>0 of 720","Inattention, Cyclist<br>0.22% killed<br>6 of 2,764","Speeding, Cyclist<br>0.6% killed<br>1 of 166","Impairment, Cyclist<br>1.96% killed<br>1 of 51"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(227,119,194,1)"},"error_x":{"color":"rgba(227,119,194,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[1.2195121951219512,0.77160493827160492,3.4482758620689653,6.557377049180328],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(127,127,127,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>1.22% killed<br>25 of 2,050","Inattention, Pedestrian<br>0.77% killed<br>20 of 2,592","Speeding, Pedestrian<br>3.45% killed<br>8 of 232","Impairment, Pedestrian<br>6.56% killed<br>4 of 61"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(127,127,127,1)"},"error_x":{"color":"rgba(127,127,127,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.42372881355932202,0.11261261261261261,0,3.225806451612903],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(188,189,34,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0.42% killed<br>4 of 944","Inattention, Cyclist<br>0.11% killed<br>2 of 1,776","Speeding, Cyclist<br>0% killed<br>0 of 96","Impairment, Cyclist<br>3.23% killed<br>1 of 31"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(188,189,34,1)"},"error_x":{"color":"rgba(188,189,34,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.62263129399025452,0.66497783407219757,2.5,4.2857142857142856],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(23,190,207,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>0.62% killed<br>23 of 3,694","Inattention, Pedestrian<br>0.66% killed<br>21 of 3,158","Speeding, Pedestrian<br>2.5% killed<br>5 of 200","Impairment, Pedestrian<br>4.29% killed<br>3 of 70"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(23,190,207,1)"},"error_x":{"color":"rgba(23,190,207,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2,0,0,0],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(31,119,180,1)"}},"hovertext":["Failure to Yield, Cyclist<br>2% killed<br>1 of 50","Inattention, Cyclist<br>0% killed<br>0 of 109","Speeding, Cyclist<br>0% killed<br>0 of 5","Impairment, Cyclist<br>0% killed<br>0 of 4"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.95238095238095233,0.97560975609756095,8,8.3333333333333339],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(255,127,14,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>0.95% killed<br>3 of 315","Inattention, Pedestrian<br>0.98% killed<br>4 of 410","Speeding, Pedestrian<br>8% killed<br>2 of 25","Impairment, Pedestrian<br>8.33% killed<br>1 of 12"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.27397260273972601,0.27667984189723321,0.45871559633027525,3.278688524590164],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Cyclist","marker":{"color":"#2ca02c","line":{"color":"rgba(44,160,44,1)"}},"hovertext":["Failure to Yield, Cyclist<br>0.27% killed<br>3 of 1,095","Inattention, Cyclist<br>0.28% killed<br>7 of 2,530","Speeding, Cyclist<br>0.46% killed<br>1 of 218","Impairment, Cyclist<br>3.28% killed<br>2 of 61"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[0.32341526520051744,1.4841781013721647,8.9108910891089117,11.235955056179776],"y":["Failure to Yield","Inattention","Speeding","Impairment"],"type":"bar","name":"Pedestrian","marker":{"color":"#1f77b4","line":{"color":"rgba(214,39,40,1)"}},"hovertext":["Failure to Yield, Pedestrian<br>0.32% killed<br>10 of 3,092","Inattention, Pedestrian<br>1.48% killed<br>53 of 3,571","Speeding, Pedestrian<br>8.91% killed<br>27 of 303","Impairment, Pedestrian<br>11.24% killed<br>10 of 89"],"hoverinfo":["text","text","text","text"],"textposition":["none","none","none","none"],"visible":false,"orientation":"h","error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fatality-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Share of injured or killed pedestrians and cyclists who died, by driver factor (NYC, 2019–2025). Use the menu to choose a borough and hover for counts.
+</figcaption>
+</figure>
+</div>
+</div>
+<hr>
+</section>
+<section id="data-analysis-and-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="data-analysis-and-modeling">4. Data Analysis and Modeling</h2>
+<p>The model keeps “Other/None” as a fifth driver-factor level and “Unknown” as a sixth borough level, so no observation is dropped. With the interaction included, each driver-factor odds ratio applies only to the reference victim type; <a href="#tbl-model" class="quarto-xref">Table&nbsp;3</a> therefore reports cyclist and pedestrian odds ratios separately.</p>
+<p>To answer the SQ formally, I fit a <strong>binary logistic regression model</strong> predicting the log-odds of a fatal outcome (<code>is_fatal</code>) from <code>driver_factor</code>, <code>person_type</code>, their interaction (<code>driver_factor * person_type</code>), and <code>borough</code> as a geographic control.</p>
+<p>The interaction term is the core statistical test of the SQ’s second clause: if the effect of a driver factor differs between pedestrians and cyclists, the corresponding interaction coefficient will be significantly different from zero.</p>
+<p><span class="math display">\[
+\text{logit}(P(\text{Fatal})) = \beta_0 + \beta_1 \text{DriverFactor} + \beta_2 \text{Pedestrian} + \beta_3 (\text{DriverFactor} \times \text{Pedestrian}) + \gamma \text{Borough}
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit the severity model. With an interaction, each driver-factor odds ratio applies</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># only to the reference victim type, so ref_victim chooses whose effects we read.</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fit_severity <span class="ot">&lt;-</span> <span class="cf">function</span>(data, <span class="at">ref_victim =</span> <span class="st">"Cyclist"</span>) {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Identical rows are collapsed to counts: same estimates and intervals, far faster</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  counts <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">person_type =</span> <span class="fu">relevel</span>(person_type, <span class="at">ref =</span> ref_victim)) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(is_fatal, driver_factor, person_type, borough)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">glm</span>(</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    is_fatal <span class="sc">~</span> driver_factor <span class="sc">*</span> person_type <span class="sc">+</span> borough,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> counts, <span class="at">weights =</span> n,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Odds ratios for each factor (vs. Failure to Yield), separately for each victim type</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>victim_odds_ratios <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="fu">c</span>(<span class="st">"Cyclist"</span>, <span class="st">"Pedestrian"</span>), \(v) {</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tidy</span>(<span class="fu">fit_severity</span>(data, v), <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(<span class="fu">str_starts</span>(term, <span class="st">"driver_factor"</span>), <span class="sc">!</span><span class="fu">str_detect</span>(term, <span class="st">":"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">victim =</span> v, <span class="at">driver_factor =</span> <span class="fu">str_remove</span>(term, <span class="st">"driver_factor"</span>))</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>()</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">fit_severity</span>(model_data)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>victim_ors <span class="ot">&lt;-</span> <span class="fu">victim_odds_ratios</span>(model_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>victim_ors <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci =</span> <span class="fu">paste0</span>(<span class="fu">number</span>(conf.low, <span class="fl">0.01</span>), <span class="st">" to "</span>, <span class="fu">number</span>(conf.high, <span class="fl">0.01</span>)),</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">number</span>(estimate, <span class="fl">0.01</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value =</span> <span class="fu">pvalue</span>(p.value)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(driver_factor, estimate, ci, p.value) <span class="sc">|&gt;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Driver Factor"</span>, <span class="st">"Odds Ratio"</span>, <span class="st">"95% CI"</span>, <span class="st">"p-value"</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"lrrr"</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pack_rows</span>(<span class="at">index =</span> <span class="fu">table</span>(<span class="fu">fct_inorder</span>(victim_ors<span class="sc">$</span>victim)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-model" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Odds of death for each driver factor compared with failure to yield, adjusted for borough.
+</figcaption>
+<div aria-describedby="tbl-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Driver Factor</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Odds Ratio</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">95% CI</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-grouplength="4">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Cyclist</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Inattention</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">0.47 to 1.77</td>
+<td style="text-align: right;">0.717</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Speeding</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">1.42 to 8.56</td>
+<td style="text-align: right;">0.005</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Impairment</td>
+<td style="text-align: right;">9.34</td>
+<td style="text-align: right;">3.25 to 23.91</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Other/None</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">1.14 to 3.66</td>
+<td style="text-align: right;">0.022</td>
+</tr>
+<tr class="even" data-grouplength="4">
+<td colspan="4" style="border-bottom: 1px solid"><strong>Pedestrian</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Inattention</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">0.87 to 1.42</td>
+<td style="text-align: right;">0.397</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Speeding</td>
+<td style="text-align: right;">5.53</td>
+<td style="text-align: right;">3.98 to 7.60</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Impairment</td>
+<td style="text-align: right;">7.20</td>
+<td style="text-align: right;">4.35 to 11.36</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">Other/None</td>
+<td style="text-align: right;">2.13</td>
+<td style="text-align: right;">1.75 to 2.62</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(term, <span class="st">"person_type"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">str_remove_all</span>(term, <span class="st">"driver_factor|person_type"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">if_else</span>(term <span class="sc">==</span> <span class="st">"Pedestrian"</span>, <span class="st">"Pedestrian vs. cyclist (failure-to-yield crashes)"</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">str_replace</span>(term, <span class="st">":"</span>, <span class="st">" x "</span>)),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci =</span> <span class="fu">paste0</span>(<span class="fu">number</span>(conf.low, <span class="fl">0.01</span>), <span class="st">" to "</span>, <span class="fu">number</span>(conf.high, <span class="fl">0.01</span>)),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">number</span>(estimate, <span class="fl">0.01</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value =</span> <span class="fu">pvalue</span>(p.value)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, ci, p.value) <span class="sc">|&gt;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Odds Ratio or Ratio"</span>, <span class="st">"95% CI"</span>, <span class="st">"p-value"</span>), <span class="at">align =</span> <span class="st">"lrrr"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>), <span class="at">full_width =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-interactions" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Victim-type effect and interaction terms from the same model. Interaction values are the pedestrian odds ratio divided by the cyclist odds ratio.
+</figcaption>
+<div aria-describedby="tbl-interactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Odds Ratio or Ratio</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">95% CI</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pedestrian vs. cyclist (failure-to-yield crashes)</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">1.68 to 5.36</td>
+<td style="text-align: right;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inattention x Pedestrian</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.60 to 2.49</td>
+<td style="text-align: right;">0.525</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Speeding x Pedestrian</td>
+<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">0.61 to 4.10</td>
+<td style="text-align: right;">0.370</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Impairment x Pedestrian</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.27 to 2.43</td>
+<td style="text-align: right;">0.639</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other/None x Pedestrian</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">0.57 to 1.94</td>
+<td style="text-align: right;">0.787</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<section id="interpreting-the-main-effects-does-factor-predict-severity" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-the-main-effects-does-factor-predict-severity">4.1 Interpreting the Main Effects: Does Factor Predict Severity?</h3>
+<p>Using Failure to Yield as the reference category, <a href="#tbl-model" class="quarto-xref">Table&nbsp;3</a> reports separate odds ratios for cyclists and pedestrians, because the interaction means a single “average” effect does not exist:</p>
+<ul>
+<li><strong>Impairment</strong>: the largest effect for both groups. For cyclists, OR = 9.34 vs.&nbsp;failure to yield; for pedestrians, OR = 7.20. Both are significant at p &lt; 0.001.</li>
+<li><strong>Speeding</strong>: also strong for both groups, OR = 3.59 for cyclists and OR = 5.53 for pedestrians.</li>
+<li><strong>Inattention</strong>: not significantly different from failure to yield for either group (OR = 0.89, p = 0.72 for cyclists; OR = 1.11, p = 0.40 for pedestrians).</li>
+<li><strong>Pedestrian vs.&nbsp;cyclist in failure-to-yield crashes</strong>: OR = 2.87 (p &lt; 0.001). Pedestrians have about three times the baseline odds of dying when both crashes and factors are otherwise comparable.</li>
+<li><strong>Other/None</strong>: significant for both groups, with OR = 1.96 for cyclists and OR = 2.13 for pedestrians relative to failure to yield. This is the most ambiguous category: it pools crashes where the recorded factor was something outside the four studied categories (e.g., “backing unsafely”, “illness”) together with crashes where no factor was recorded at all. It is also by far the largest category, accounting for 48,833 of 96,906 observations (50.4%) and 607 of the 1,000 deaths (60.7%) in the modeled sample. A high odds ratio here is consistent with two readings that the unclassified residual category is genuinely more dangerous than failure to yield, or that missing or vague factor codes are more common in severe crashes (hit-and-run, single-vehicle, or cases where the driver could not be interviewed). This analysis cannot separate the two, which is why the four named factors should be read as the substantive findings and Other/None as a residual.</li>
+</ul>
+</section>
+<section id="interpreting-the-interaction-terms-does-the-effect-differ" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-the-interaction-terms-does-the-effect-differ">4.2 Interpreting the Interaction Terms: Does the Effect Differ?</h3>
+<p>To test whether the effect of each factor differs between pedestrians and cyclists, <a href="#tbl-interactions" class="quarto-xref">Table&nbsp;4</a> reports the interaction terms as ratios of odds ratios: the pedestrian OR divided by the cyclist OR. A ratio of 1 means the factor has the same relative effect on both groups.</p>
+<ul>
+<li><strong>Impairment</strong>: ratio = 0.77 (95% CI 0.27–2.43, p = 0.64)</li>
+<li><strong>Speeding</strong>: ratio = 1.54 (95% CI 0.61–4.10, p = 0.37)</li>
+<li><strong>Inattention</strong>: ratio = 1.26 (95% CI 0.60–2.49, p = 0.53)</li>
+<li><strong>Other/None</strong>: ratio = 1.09 (95% CI 0.57–1.94, p = 0.79)</li>
+</ul>
+<p>No interaction is statistically significant. That does not show the effects are equal; the confidence intervals are wide, especially for impairment and speeding. The reason is the small number of cyclist deaths: 161 cyclists were killed in the whole modeled sample, but only 6 of them in impairment crashes and 8 in speeding crashes. With cell counts that small, the ratio of pedestrian to cyclist odds ratios cannot be pinned down precisely, and the data are compatible with equal relative effects or with substantially smaller or larger relative effects for pedestrians. The crash-level bootstrap in <a href="#fig-interaction-forest" class="quarto-xref">Figure&nbsp;2</a> gives a second estimate of the same imprecision — its intervals are similar in width to the model-based ones, which supports the conclusion that the uncertainty is a feature of the data rather than of the standard-error approximation.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bootstrap the interaction by resampling whole crashes, because people hurt in the</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># same crash are not independent. Rows are first collapsed to counts for speed:</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># a logistic regression on weighted counts gives the same estimates as on single rows.</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>bootstrap_interactions <span class="ot">&lt;-</span> <span class="cf">function</span>(data, <span class="at">reps =</span> <span class="dv">1000</span>, <span class="at">seed =</span> <span class="dv">9750</span>) {</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  keys <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(driver_factor, person_type, borough, is_fatal) <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">cell =</span> <span class="fu">cur_group_id</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  cells <span class="ot">&lt;-</span> keys <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">distinct</span>(cell, driver_factor, person_type, borough, is_fatal) <span class="sc">|&gt;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(cell)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  crash_index <span class="ot">&lt;-</span> <span class="fu">match</span>(keys<span class="sc">$</span>collision_id, <span class="fu">unique</span>(keys<span class="sc">$</span>collision_id))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  n_crashes <span class="ot">&lt;-</span> <span class="fu">max</span>(crash_index)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="fu">seq_len</span>(reps), \(r) {</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># How many times each crash was drawn in this resample</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    draws <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(<span class="fu">sample.int</span>(n_crashes, <span class="at">replace =</span> <span class="cn">TRUE</span>), <span class="at">nbins =</span> n_crashes)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    cells<span class="sc">$</span>n <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">rowsum</span>(draws[crash_index], keys<span class="sc">$</span>cell))</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    boot_fit <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>      <span class="fu">glm</span>(is_fatal <span class="sc">~</span> driver_factor <span class="sc">*</span> person_type <span class="sc">+</span> borough,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>          <span class="at">data =</span> cells, <span class="at">weights =</span> n, <span class="at">family =</span> <span class="fu">binomial</span>())</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    estimates <span class="ot">&lt;-</span> <span class="fu">coef</span>(boot_fit)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    estimates <span class="ot">&lt;-</span> estimates[<span class="fu">str_detect</span>(<span class="fu">names</span>(estimates), <span class="st">":"</span>)]</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tibble</span>(<span class="at">rep =</span> r, <span class="at">term =</span> <span class="fu">names</span>(estimates), <span class="at">estimate =</span> estimates)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>()</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>boot_results <span class="ot">&lt;-</span> <span class="fu">bootstrap_interactions</span>(model_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percentile intervals; exponentiating turns log-odds into ratios</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>interaction_summary <span class="ot">&lt;-</span> boot_results <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(term) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">low =</span> <span class="fu">exp</span>(<span class="fu">quantile</span>(estimate, <span class="fl">0.025</span>)), <span class="at">high =</span> <span class="fu">exp</span>(<span class="fu">quantile</span>(estimate, <span class="fl">0.975</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ratio =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(fit)[term]),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">factor_name =</span> <span class="fu">str_remove_all</span>(term, <span class="st">"driver_factor|:person_typePedestrian"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(interaction_summary, <span class="fu">aes</span>(<span class="at">x =</span> ratio, <span class="at">y =</span> <span class="fu">reorder</span>(factor_name, ratio))) <span class="sc">+</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray40"</span>) <span class="sc">+</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_linerange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> low, <span class="at">xmax =</span> high), <span class="at">color =</span> <span class="st">"#d62728"</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">"#d62728"</span>) <span class="sc">+</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Does the effect differ for pedestrians vs. cyclists?"</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Below 1: smaller relative effect for pedestrians. Above 1: larger."</span>,</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Ratio of odds ratios (log scale)"</span>,</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>), <span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-interaction-forest" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-interaction-forest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="individual_report_files/figure-html/fig-interaction-forest-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interaction-forest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Pedestrian odds ratio divided by cyclist odds ratio, with 95% bootstrap intervals from resampling crashes. A value of 1 means the factor has the same relative effect on both groups.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sensitivity-checks" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-checks">4.3 Sensitivity Checks</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Main model"</span> <span class="ot">=</span> model_data,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Drop missing boroughs"</span> <span class="ot">=</span> <span class="fu">filter</span>(model_data, borough <span class="sc">!=</span> <span class="st">"Unknown"</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">borough =</span> <span class="fu">fct_drop</span>(borough)),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Vehicle 1 not a bike"</span> <span class="ot">=</span> <span class="fu">filter</span>(model_data, <span class="sc">!</span>vehicle1_is_bike)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">imap</span>(samples, \(d, label) <span class="fu">victim_odds_ratios</span>(d) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">sample =</span> label, <span class="at">n =</span> <span class="fu">nrow</span>(d))) <span class="sc">|&gt;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(driver_factor <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Speeding"</span>, <span class="st">"Impairment"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">result =</span> <span class="fu">paste0</span>(<span class="fu">number</span>(estimate, <span class="fl">0.01</span>), <span class="st">" ("</span>, <span class="fu">number</span>(conf.low, <span class="fl">0.1</span>), <span class="st">" to "</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">number</span>(conf.high, <span class="fl">0.1</span>), <span class="st">")"</span>),</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">column =</span> <span class="fu">paste</span>(victim, driver_factor),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">comma</span>(n)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample, n, column, result) <span class="sc">|&gt;</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> column, <span class="at">values_from =</span> result) <span class="sc">|&gt;</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Sample"</span>, <span class="st">"n"</span>, <span class="st">"Speeding"</span>, <span class="st">"Impairment"</span>, <span class="st">"Speeding"</span>, <span class="st">"Impairment"</span>),</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"lrrrrr"</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_header_above</span>(<span class="fu">c</span>(<span class="st">" "</span> <span class="ot">=</span> <span class="dv">2</span>, <span class="st">"Cyclists"</span> <span class="ot">=</span> <span class="dv">2</span>, <span class="st">"Pedestrians"</span> <span class="ot">=</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-sensitivity" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Odds ratios vs.&nbsp;failure to yield (95% CI) under different choices about the sample.
+</figcaption>
+<div aria-describedby="tbl-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover cell caption-top table-sm small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Cyclists
+</div></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Pedestrians
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Sample</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Speeding</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Impairment</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Speeding</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Impairment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Main model</td>
+<td style="text-align: right;">96,906</td>
+<td style="text-align: right;">3.59 (1.4 to 8.6)</td>
+<td style="text-align: right;">9.34 (3.3 to 23.9)</td>
+<td style="text-align: right;">5.53 (4.0 to 7.6)</td>
+<td style="text-align: right;">7.20 (4.3 to 11.4)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drop missing boroughs</td>
+<td style="text-align: right;">75,936</td>
+<td style="text-align: right;">4.50 (1.6 to 11.8)</td>
+<td style="text-align: right;">8.56 (2.3 to 25.9)</td>
+<td style="text-align: right;">3.22 (2.1 to 4.8)</td>
+<td style="text-align: right;">4.22 (2.1 to 7.6)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vehicle 1 not a bike</td>
+<td style="text-align: right;">84,178</td>
+<td style="text-align: right;">6.33 (2.4 to 16.1)</td>
+<td style="text-align: right;">12.42 (3.8 to 35.5)</td>
+<td style="text-align: right;">6.04 (4.3 to 8.3)</td>
+<td style="text-align: right;">7.18 (4.3 to 11.3)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>What the sensitivity checks show.</strong> The bootstrap resamples whole crashes rather than individual people, because people injured in the same crash share the same driver, roadway, and weather; treating them as independent would understate uncertainty. The percentile intervals from 1,000 crash-level resamples are close to the model-based intervals in <a href="#tbl-interactions" class="quarto-xref">Table&nbsp;4</a> (slightly wider for some terms, narrower for others), and all still include 1, so the interaction conclusion does not depend on the standard-error approximation.</p>
+<p>The sample choices matter more, and not in the direction one might guess. Restricting to crashes with a recorded borough changes the cyclist estimates modestly (speeding from 3.59 to 4.50, impairment from 9.34 to 8.56) but moves the pedestrian estimates considerably: impairment falls from 7.20 to 4.22 and speeding from 5.53 to 3.22, and the cyclist confidence intervals become wider rather than narrower. Excluding crashes where the striking vehicle is coded as a bicycle barely moves the pedestrian estimates, but raises the cyclist odds ratios noticeably: speeding from 3.59 to 6.33, impairment from 9.34 to 12.42. That is the direction expected if misclassifying the bicycle as the “striking vehicle” attenuates the cyclist odds ratios toward 1. The ranking of impairment above speeding is stable across all three samples; what is not stable is the size of the effects.</p>
+<hr>
+</section>
+</section>
+<section id="discussion-uncertainty-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="discussion-uncertainty-and-limitations">5. Discussion, Uncertainty, and Limitations</h2>
+<section id="answering-the-specific-question" class="level3">
+<h3 class="anchored" data-anchor-id="answering-the-specific-question">5.1 Answering the Specific Question</h3>
+<ol type="1">
+<li><strong>Does the reported contributing factor predict severity?</strong> Yes. For both victim types, impairment and speeding are associated with several-fold higher odds of death than failure to yield, while inattention is indistinguishable from failure to yield. Impairment has the largest point estimate for both groups.</li>
+<li><strong>Does the effect differ for pedestrians vs.&nbsp;cyclists?</strong> The data cannot settle this. No interaction term is statistically significant, but the confidence intervals are wide enough to include large differences in either direction, and cyclists make up only a small share of the fatalities. The defensible statement is that impairment and speeding are associated with higher odds of death” for both groups and that the data are compatible with equal relative effects, not that the effects have been shown to be equal.</li>
+</ol>
+</section>
+<section id="uncertainty-and-objections" class="level3">
+<h3 class="anchored" data-anchor-id="uncertainty-and-objections">5.2 Uncertainty and Objections</h3>
+<p>Several limitations and potential objections must be addressed:</p>
+<ul>
+<li><strong>Police Reporting Bias</strong>: Contributing factors are assigned by police officers at the scene. Impairment is systematically under-recorded without mandatory blood testing, and “inattention” is often used as a catch-all when no other cause is clear. Attenuation bias from misclassification could downward-bias the inattention and impairment odds ratios.</li>
+<li><strong>Binary Outcome Limitation</strong>: <code>person_injury</code> only distinguishes <code>"Injured"</code> from <code>"Killed"</code>. We cannot distinguish minor scrapes from catastrophic traumatic brain injuries, which limits the severity resolution.</li>
+<li><strong>Missing boroughs and unlocated crashes</strong>: ~21,000 observations had no recorded borough. They were kept as an “Unknown” level rather than dropped, but if those records represent a distinct kind of crash (hit-and-run, bridge approaches) the “Unknown” coefficient absorbs some of that difference, and the factor effects for those crashes are less well characterized than for located ones.</li>
+<li><strong>Vehicle 1 may be the bicycle</strong>: When the cyclist is the first vehicle coded, the “driver factor” for that row may describe the cyclist rather than a motorist. Excluding those rows in §4.3 raises the cyclist odds ratios (speeding from 3.59 to 6.33; impairment from 9.34 to 12.42) while leaving the pedestrian estimates nearly unchanged, consistent with the coding error attenuating the cyclist results toward 1. The cyclist estimates in <a href="#tbl-model" class="quarto-xref">Table&nbsp;3</a> should therefore be read as conservative, and the reported pedestrian–cyclist interaction ratios may be overstated for the same reason.</li>
+<li><strong>Age not controlled</strong>: Older pedestrians have much higher case-fatality rates in prior work, so the pedestrian–cyclist gap and the interaction terms may partly reflect age composition rather than group-specific vulnerability. Adding person_age (available on the Persons table) is the most direct next step, and would also test whether the pedestrian–cyclist gap is really an age effect.</li>
+<li><strong>Confounding by Impact Speed</strong>: Speeding and impairment likely operate partly <em>through</em> higher impact speed, which is not directly measured. Future models should incorporate pre-crash speed or vehicle type to isolate direct effects.</li>
+</ul>
+</section>
+<section id="tie-back-to-the-overarching-question" class="level3">
+<h3 class="anchored" data-anchor-id="tie-back-to-the-overarching-question">5.3 Tie-Back to the Overarching Question</h3>
+<p>Returning to the team’s overarching question, <strong>Who gets hurt? Injury severity in NYC pedestrian and bicycle collisions</strong>, this analysis contributes the behavioral dimension of the answer. Among crashes with a recorded factor, impairment and speeding are associated with several-fold higher odds of death than routine traffic errors, for pedestrians and cyclists alike, and these associations survive every sensitivity check in §4.3. The comparison to the team’s other sub-questions is complementary rather than competitive: this model controls only for borough and does not test vehicle type or street design directly, so it cannot rank behavior against place. The practical implication is narrow but useful: interventions aimed at speed and impairment target the crashes most likely to turn fatal, whereas a focus on inattention alone would reach a large volume of crashes with a much smaller severity payoff.</p>
+<hr>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Tefft, B. C. (2013). Impact speed and a pedestrian’s risk of severe injury or death. <em>Accident Analysis &amp; Prevention</em>, 50, 871–878.</li>
+<li>New York City Open Data. <em>Motor Vehicle Collisions – Crashes, Persons</em>. Socrata API.</li>
+</ul>
+</section>
+<section id="external-resources-and-ai-use" class="level2">
+<h2 class="anchored" data-anchor-id="external-resources-and-ai-use">External Resources and AI Use</h2>
+<ul>
+<li><strong>Claude (Anthropic)</strong>: used to debug the httr2 chunked download function, to rewrite the modeling and table code, to design the crash-level bootstrap and the plotly borough selector, and to comment on an earlier draft of this report. All data, estimates, and conclusions were checked against the downloaded NYC Open Data files before inclusion.</li>
+<li><strong>NYC Open Data (Socrata)</strong>: Crashes and Persons tables, accessed via the public API; used as described in §2.</li>
+<li><strong>Package documentation</strong>: httr2, dplyr, broom, knitr, kableExtra, plotly vignettes and reference pages.</li>
+<li><strong>Tefft (2013)</strong>: cited for the speed–severity motivation in §1.1.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuzat1001\.github\.io\/STA9750-2026-FALL\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
