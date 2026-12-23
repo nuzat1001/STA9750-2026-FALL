@@ -88,7 +88,29 @@ ci_table <- function(df, title, suffix = "") {
 
 # Introduction
 
-(Write your intro here later.)
+# Introduction
+
+With the 2026 Winter Olympics complete, attention turns to the 2028 Summer
+Olympics in Los Angeles. As the host nation, Team USA enters the Games with
+several structural advantages: a strong historical medal baseline, the
+well-documented host-nation effect, and a favorable slate of newly introduced
+sports. For sponsors and organizers, quantifying these advantages is not merely
+an academic exercise — the LA 2028 Organizing Committee's fundraising team needs
+defensible projections of Team USA's performance to speak confidently to
+potential corporate partners, who want to associate with winners.
+
+This report builds a three-factor forecast of Team USA's 2028 medal haul. We
+acquire detailed Olympic results from Olympedia via web scraping, standardize
+country codes against ISO-3166, and explore the data to characterize three
+effects: the US baseline performance at Summer Games, the host-nation boost
+relative to the prior same-season Games, and the host nation's advantage in
+newly introduced sports. We then construct 95% confidence intervals for each
+effect using the `infer` package, combine them through a Monte Carlo simulation
+to produce a prediction interval for 2028, and translate the results into a
+fundraising fact sheet for the LA 2028 Organizing Committee.
+
+All data are sourced from Olympedia and all analyses are reproducible in this
+Quarto document.
 
 ## Task 1: Data Acquisition
 
