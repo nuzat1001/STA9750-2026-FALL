@@ -86,7 +86,6 @@ ci_table <- function(df, title, suffix = "") {
 }
 ```
 
-# Introduction
 
 # Introduction
 
